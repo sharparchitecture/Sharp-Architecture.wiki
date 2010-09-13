@@ -1,1 +1,1 @@
-S#arp Architecture wiki is at [http://wiki.sharparchitecture.net/]
+S#arp Architecture wiki is at [http://wiki.sharparchitecture.net/|http://wiki.sharparchitecture.net/]
