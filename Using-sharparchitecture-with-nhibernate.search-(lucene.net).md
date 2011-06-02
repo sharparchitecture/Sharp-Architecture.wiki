@@ -160,7 +160,7 @@ namespace Northwind.Web.Controllers
 
        private readonly ILuceneSupplierRepository luceneSupplierRepository;
     }
-}
+  }
 
 
 * Wire up a view to display the search results
