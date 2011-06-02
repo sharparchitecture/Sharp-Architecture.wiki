@@ -54,3 +54,7 @@ The *Domain Layer* is where business entities and other business logic resides. 
 
 * Contracts for Tasks
 * Contracts for IQuery<T>
+
+# Additional Resources
+
+## (Frequently Asked Questions)
