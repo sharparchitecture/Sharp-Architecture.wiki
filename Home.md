@@ -25,6 +25,8 @@ The project is divided into the following layers:
 
 Despite their divergent names, the layers and their functions should be familiar to anyone with experience with the MVC pattern.
 
+[[More on Architecture]]
+
 ## Tasks
 Previous known as "Application Services," the *Tasks Layer* serves to tie together any non-business logic from a variety of third-party services or persistence technologies. While setup and defining a service such as Twitter would occur in the *Infrastructure Layer*, executing and combining the results with, say, a local NHibernate database, would occur in the *Tasks Layer*. The resulting viewModel or DTO would be sent down to the *Presentation Layer*
 
@@ -57,4 +59,6 @@ The *Domain Layer* is where business entities and other business logic resides. 
 
 # Additional Resources
 
-## (Frequently Asked Questions)
+[[Frequently Asked Questions]]
+[[Using SharpArchitecture with NHibernate.Search (Lucene.Net)]]
+[[SharpArchContrib]]
