@@ -59,6 +59,6 @@ The *Domain Layer* is where business entities and other business logic resides. 
 
 # Additional Resources
 
-[[Frequently Asked Questions]]
-[[Using SharpArchitecture with NHibernate.Search (Lucene.Net)]]
-[[SharpArchContrib]]
+* [[Frequently Asked Questions]]
+* [[Using SharpArchitecture with NHibernate.Search (Lucene.Net)]]
+* [[SharpArchContrib]]
