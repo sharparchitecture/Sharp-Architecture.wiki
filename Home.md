@@ -31,4 +31,4 @@ Despite their divergent names, the layers and their functions should be familiar
 
 * [[Frequently Asked Questions]]
 * [[Using SharpArchitecture with NHibernate.Search (Lucene.Net)]]
-* (Sharp Architecture Contrib) [https://github.com/sharparchitecture/Sharp-Architecture-Contrib](SharpArchContrib)
+* [Sharp Architecture Contrib](https://github.com/sharparchitecture/Sharp-Architecture-Contrib)
