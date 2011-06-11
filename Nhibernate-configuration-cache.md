@@ -9,16 +9,16 @@ To use the configuration cache simply set the NHibernateSession.ConfigurationCac
     private void InitializeNHibernateSession()
             {
                 NHibernateSession.ConfigurationCache = new NHibernateConfigurationFileCache(
-                    new string[] { "Northwind.Core" });
+                    new string[] { "Northwind.Domain" });
                 NHibernateSession.Init(
                     webSessionStorage,
-                    new string[] { Server.MapPath("~/bin/Northwind.Data.dll") },
+                    new string[] { Server.MapPath("~/bin/Northwind.Infrastructure.dll") },
                     new AutoPersistenceModelGenerator().Generate(),
                     Server.MapPath("~/NHibernate.config"));
             }
     }
 
-The constructor of the NHibernateConfigurationFileCache class takes a string array of file dependencies, typically this is the Core.dll that contains the web application's domain model objects. The string array can contain just the assembly name (as above) or the file name (ex "Northwind.Core.dll") or the full path to the file (ex "c:\inetput\wwwroot\bin\Northwind.Core.dll"). 
+The constructor of the NHibernateConfigurationFileCache class takes a string array of file dependencies, typically this is the Domain.dll that contains the web application's domain model objects. The string array can contain just the assembly name (as above) or the file name (ex "Northwind.Domain.dll") or the full path to the file (ex "c:\inetput\wwwroot\bin\Northwind.Domain.dll"). 
 
 ## Details
 
@@ -41,7 +41,7 @@ Note: NHibernate's XML config file and the mapping assemblies (ex "Northwind.Dat
 
 ## FileCache
 
-The SharpArch.Core project now contains a FileCache class that can serialize and deserialize an object to a file in binary format. This class uses a generic type parameter to define the type being serialized and deserialized. This makes the FileCache class useful for any other object that you might want to serialize to a file.
+The SharpArch.Domainproject now contains a FileCache class that can serialize and deserialize an object to a file in binary format. This class uses a generic type parameter to define the type being serialized and deserialized. This makes the FileCache class useful for any other object that you might want to serialize to a file.
 
 ## NHibernateSession.ConfigurationCache property
 
