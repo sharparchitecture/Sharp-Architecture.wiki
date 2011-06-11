@@ -90,3 +90,17 @@ Return a single product and display it on an editable form:
        var product = this.productRepository.Get(id);
        return View(product);
      }
+
+        [Transaction]
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public ActionResult Update(Product product)
+        {
+            if (ModelState.IsValid && product.IsValid())
+            {
+                this.productRepository.SaveOrUpdate(product)
+                return this.RedirectToAction(x => x.Index());
+            }
+
+            return View(productModel);
+        }
