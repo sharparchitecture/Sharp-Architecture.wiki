@@ -53,3 +53,10 @@ Create a controller in your controllers folder named ProductsController.
 
 > NB + 1: Sharp Architecture uses dependency injection, the "Don't call us, we'll call you," principle. Dependency injection is a bit out of the scope of the article. If this is new to you, I highly recommend looking at [Martin Fowler's article](http://martinfowler.com/articles/injection.html).
 
+One of the great things about Sharp Architecture is that it has created a generic repository for you. Generally there's no need to worry about the NHibernate session, or creating a specific repository each time you need to talk to your database. As such, let's create a local field, `private readonly INHibernateRepository<Product> productRepository` and inject it into our controller:
+
+    public ProductsController(INHibernateRepository<Product> productRepository)
+    {
+       this.productRepository = productRepository;
+    }
+
