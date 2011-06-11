@@ -49,7 +49,7 @@ Before we go any further, navigate to your Mvc project and find NHibernate.confi
 
 Create a controller in your controllers folder named ProductsController.
 
-> NB: In this example we're injecting repositories into our controllers. This is not recommended practice. Please see the Cookbook example for abstracting this to your Tasks layer. I think for the purposes of this example, it is much more clear to inject the Repository.
+> NB: In this example we're injecting repositories into our controllers. This is not recommended best practice. Please see the Cookbook example for abstracting this to your Tasks layer. I think for the purposes of this example, it is much more clear to inject the Repository.
 
 > NB + 1: Sharp Architecture uses dependency injection, the "Don't call us, we'll call you," principle. Dependency injection is a bit out of the scope of the article. If this is new to you, I highly recommend looking at [Martin Fowler's article](http://martinfowler.com/articles/injection.html).
 
@@ -60,3 +60,33 @@ One of the great things about Sharp Architecture is that it has created a generi
        this.productRepository = productRepository;
     }
 
+## Create ActionResults for our Crud Operations
+
+Now we're all setup let's we'll need to do the following things:
+
+- Return a list of all products
+- Return a single product
+- Update a single product
+
+Returning all products on the `Index` ActionResult:
+
+    public ActionResult Index()
+    {
+       var products = productRepository.GetAll();
+       return View(products);
+    }
+
+Return a single product and display it on an editable form:
+
+    [HttpGet]
+    product ActionResult Update(int? id)
+    {
+       if (page == null)
+       {
+           // MvcContrib strongly typed redirect
+           return this.RedirectToAction(x => x.Index());
+       }
+
+       var product = this.productRepository.Get(id);
+       return View(product);
+     }
