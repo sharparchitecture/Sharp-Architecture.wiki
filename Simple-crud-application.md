@@ -91,6 +91,8 @@ Return a single product and display it on an editable form:
        return View(product);
      }
 
+Post the result, return the object if it is invalid:
+
         [Transaction]
         [ValidateAntiForgeryToken]
         [HttpPost]
