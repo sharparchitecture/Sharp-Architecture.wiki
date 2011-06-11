@@ -106,3 +106,7 @@ Post the result, return the object if it is invalid:
 
             return View(productModel);
         }
+
+## Done!
+
+We've achieved the basics of a CRUD operation, without touching on TDD or some other best practices, but this should get you going very quickly on using Sharp Architecture in your project.
