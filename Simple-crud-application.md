@@ -1,1 +1,55 @@
 # Simple CRUD Application
+
+## Deploy Sharp Architecture with Templify
+
+Download and install [Templify] (http://opensource.endjin.com/templify/). Make sure to install the latest Sharp Architecture package by going to the Sharp Architecture "Downloads" page and downloading the Templify zip. Extra the contents and run the *.cmd file to install the package.
+
+Next, select the folder you wish to deploy Sharp Architecture. In our case, let's create a folder and name the project, IceCreamYouScreamCorp. After Templify has finished deploying the package, go ahead and launch the project in Visual Studio.
+
+## Prep your database environment
+
+Before we start we'll need to wire up NHibernate to your database. If you have not already done so, create a database. Let's assume you have SQLExpress running on your local machine and you've created a database called IceCreamDb.
+
+Sharp uses convention over configuration, so as long as we name our tables a certain way, FluentNhibernate will wire them up for us. If you need to tweak these settings to match your naming conventions, do so in the Infrastructure project under NHibernateMaps.
+
+- Create a table named Products
+- Create a column titled "Id" as int
+- Create a column titled "Name" as nvarchar(100)
+
+## Create your first entity
+
+Let's jump back over to our Visual Studio solution. Navigate to your Domain project and define a class called Product that inherits from Entity. All domain objects that are persisted in Sharp inherit from this base class. Entity does many things, but for the purposes of this example we only care about the fact that:
+
+- The property Id is already set for us.
+- We are now inheriting a ValidatableObject, which gives us the IsValid() method.
+
+Due to NHibernate, all properties must be marked virtual. We'll only have one property for this class, a string titled Name. When you're done, your class should look like this:
+
+    namespace IceCreamYouScreamCorp.Domain
+    {
+        using System;
+        using System.ComponentModel.DataAnnotations;
+    
+        using SharpArch.Domain.DomainModel;
+    
+        public class Product : Entity
+        {
+            [Required(ErrorMessage = "Must have a clever name!")]
+            public virtual string Name { get; set; }
+        }
+    }
+
+## Configure NHibernate.config
+
+Before we go any further, navigate to your Mvc project and find NHibernate.config. I'm assuming you're running a local instance of SQL Express with a database named IceCreamDb. You'll need to figure out your own connection string, but once you do, find the "connection.connection_string" tags:
+
+    <property name="connection.connection_string">Server=localhost\SQLEXPRESS;Initial Catalog=IceCreamDb;Integrated Security=SSPI;</property>
+
+## Create a Controller
+
+Create a controller in your controllers folder named ProductsController.
+
+> NB: In this example we're injecting repositories into our controllers. This is not recommended practice. Please see the Cookbook example for abstracting this to your Tasks layer. I think for the purposes of this example, it is much more clear to inject the Repository.
+
+> NB + 1: Sharp Architecture uses dependency injection, the "Don't call us, we'll call you," principle. Dependency injection is a bit out of the scope of the article. If this is new to you, I highly recommend looking at [Martin Fowler's article](http://martinfowler.com/articles/injection.html).
+
