@@ -1,3 +1,9 @@
+## Note
+
+Do *not* use this with NHibernate Configuration Cache:
+
+    NHibernateSession.ConfigurationCache = new NHibernateConfigurationFileCache();
+
 ## Pre-Requisite Reading
 
 I really recommend Hibernate Search in Action, you can really make queries do some neat things that aren't covered in this tutorial. It will, however, get you up and running quickly.
