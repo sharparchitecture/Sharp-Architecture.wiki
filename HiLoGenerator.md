@@ -12,8 +12,8 @@ In your Infrastructure project, under NHibernateMaps\Conventions:
 
 Create the following table:
 
-CREATE TABLE [dbo].[hibernate_unique_key](
-	[next_hi] [int] NOT NULL
-) ON [PRIMARY]
+    CREATE TABLE [dbo].[hibernate_unique_key](
+           [next_hi] [int] NOT NULL
+            ) ON [PRIMARY]
 
 Populate the column with a number to seed and you're done.
