@@ -35,6 +35,7 @@ Sharp Architecture makes it simple to do CRUD applications right out of the box.
 
 # Additional Resources
 
+* [[HiLoGenerator]]
 * [[Frequently Asked Questions]]
 * [[Using SharpArchitecture with NHibernate.Search (Lucene.Net)]]
 * [Sharp Architecture Contrib](https://github.com/sharparchitecture/Sharp-Architecture-Contrib)
