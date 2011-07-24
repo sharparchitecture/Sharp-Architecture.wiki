@@ -31,6 +31,12 @@ Despite their divergent names, the layers and their functions should be familiar
 
 Sharp Architecture makes it simple to do CRUD applications right out of the box. While we recommend the use of another framework such as Dynamic Data for CRUD heavy sites, take a look at how to do simple CRUD operations in Sharp Architecture.
 
+[[Getting Started]]
+
+# New to Sharp Architecture?
+
+Start here!
+
 [[Simple CRUD Application]]
 
 # Additional Resources
