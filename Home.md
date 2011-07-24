@@ -29,10 +29,6 @@ Sharp Architecture makes it simple to do CRUD applications right out of the box.
 
 [[Simple CRUD Application]]
 
-# Getting Started
-
-New to Sharp Architecture? Start here in the [[Getting Started]] guide.
-
 # Additional Resources
 
 * [[HiLoGenerator]]
