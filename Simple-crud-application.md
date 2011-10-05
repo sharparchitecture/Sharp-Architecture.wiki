@@ -53,7 +53,7 @@ Create a controller in your controllers folder named ProductsController.
 
 > NB + 1: Sharp Architecture uses dependency injection, the "Don't call us, we'll call you," principle. Dependency injection is a bit out of the scope of the article. If this is new to you, I highly recommend looking at [Martin Fowler's article](http://martinfowler.com/articles/injection.html).
 
-One of the great things about Sharp Architecture is that it has created a generic repository for you. Generally there's no need to worry about the NHibernate session, or creating a specific repository each time you need to talk to your database. As such, let's create a local field, `private readonly INHibernateRepository<Product> productRepository` and inject it into our controller:
+One of the great things about Sharp Architecture is that it has created a generic repository for you. Generally there's no need to worry about the NHibernate session, or creating a specific repository each time you need to talk to your database. As such, let's create a local field, `private readonly INHibernateRepository<Product> productRepository;` and inject it into our controller:
 
     public ProductsController(INHibernateRepository<Product> productRepository)
     {
@@ -79,17 +79,16 @@ Returning all products on the `Index` ActionResult:
 Return a single product and display it on an editable form:
 
     [HttpGet]
-    product ActionResult Update(int? id)
+    public ActionResult Update(int? id)
     {
-       if (page == null)
-       {
-           // MvcContrib strongly typed redirect
-           return this.RedirectToAction(x => x.Index());
-       }
+        if (id == null)
+        {
+            return this.RedirectToAction("Index");
+        }
 
-       var product = this.productRepository.Get(id);
-       return View(product);
-     }
+        var product = this.productRepository.Get(id.Value);
+        return View(product);
+    }
 
 Post the result, return the object if it is invalid:
 
@@ -101,11 +100,14 @@ Post the result, return the object if it is invalid:
             if (ModelState.IsValid && product.IsValid())
             {
                 this.productRepository.SaveOrUpdate(product)
-                return this.RedirectToAction(x => x.Index());
+                return this.RedirectToAction("Index");
             }
 
-            return View(productModel);
+            return View(product);
         }
+
+## Add the controllers
+Now all we have to do is create our controllers for each action. Once this is complete, you can run the application to see it in action.
 
 ## Done!
 
