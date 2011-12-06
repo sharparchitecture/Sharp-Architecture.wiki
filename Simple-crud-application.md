@@ -2,9 +2,9 @@
 
 ## Deploy Sharp Architecture with Templify
 
-Download and install [Templify] (http://opensource.endjin.com/templify/). Make sure to install the latest Sharp Architecture package by going to the Sharp Architecture "Downloads" page and downloading the Templify zip. Extra the contents and run the *.cmd file to install the package.
+Download and install [Templify] (http://opensource.endjin.com/templify/). Make sure to install the latest Sharp Architecture package by going to the Sharp Architecture "Downloads" page and downloading the Templify zip. Extract the contents and run the *.cmd file to install the package.
 
-Next, select the folder you wish to deploy Sharp Architecture. In our case, let's create a folder and name the project, IceCreamYouScreamCorp. After Templify has finished deploying the package, go ahead and launch the project in Visual Studio.
+Next, select the folder you wish to deploy Sharp Architecture. In our case, let's create a folder and name the project, IceCreamYouScreamCorp. After Templify has finished deploying the package, go ahead and launch the solution in Visual Studio.
 
 ## Prep your database environment
 
@@ -99,7 +99,7 @@ Post the result, return the object if it is invalid:
         {
             if (ModelState.IsValid && product.IsValid())
             {
-                this.productRepository.SaveOrUpdate(product)
+                this.productRepository.SaveOrUpdate(product);
                 return this.RedirectToAction("Index");
             }
 
@@ -120,7 +120,7 @@ index.cshtml:
     <h2>Index</h2>
 
     <p>
-        @Html.ActionLink("Create New", "Create")
+        @Html.ActionLink("Create New", "Update")
     </p>
     <table>
         <tr>
