@@ -72,30 +72,26 @@ Returning all products on the `Index` ActionResult:
 
     public ActionResult Index()
     {
-       var products = productRepository.GetAll();
+       var products = this.productRepository.GetAll();
        return View(products);
     }
 
 Return a single product and display it on an editable form:
 
-    [HttpGet]
-    public ActionResult Update(int? id)
-    {
-        if (id == null)
+        [Transaction]
+        [HttpGet]
+        public ActionResult CreateOrUpdate(int id)
         {
-            return this.RedirectToAction("Index");
+            var product = this.productRepository.Get(id);
+            return View(product);
         }
-
-        var product = this.productRepository.Get(id.Value);
-        return View(product);
-    }
 
 Post the result, return the object if it is invalid:
 
         [Transaction]
         [ValidateAntiForgeryToken]
         [HttpPost]
-        public ActionResult Update(Product product)
+        public ActionResult CreateOrUpdate(Product product)
         {
             if (ModelState.IsValid && product.IsValid())
             {
@@ -104,6 +100,24 @@ Post the result, return the object if it is invalid:
             }
 
             return View(product);
+        }
+
+Delete a product, making sure we are posting as we are changing data.
+
+        [Transaction]
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public ActionResult Delete(int id)
+        {
+            var product = this.productRepository.Get(id);
+
+            if (product == null)
+            {
+                return HttpNotFound();
+            }
+
+            this.productRepository.Delete(product);
+            return this.RedirectToAction("Index");
         }
 
 ## Add the views
@@ -120,13 +134,14 @@ index.cshtml:
     <h2>Index</h2>
 
     <p>
-        @Html.ActionLink("Create New", "Update")
+        @Html.ActionLink((ProductsController c) => c.CreateOrUpdate(0),"Create New")
     </p>
     <table>
         <tr>
             <th>
                 Name
             </th>
+            <th></th>
             <th></th>
         </tr>
 
@@ -136,7 +151,14 @@ index.cshtml:
                 @Html.DisplayFor(modelItem => item.Name)
             </td>
             <td>
-            @Html.ActionLink("Edit", "Update", new { id=item.Id })
+                @Html.ActionLink("Edit", "CreateOrUpdate", new { id=item.Id })
+            </td>
+            <td>
+            @using (Html.BeginForm("Delete", "Products")) {
+                @Html.Hidden("id", item.Id)
+                <input type="submit" value="Delete" />
+                @Html.AntiForgeryToken()
+            }
             </td>
         </tr>
     }
@@ -145,16 +167,7 @@ index.cshtml:
 update.cshtml:
     
     @model IceCreamYouScreamCorp.Domain.Product
-    
-    @{
-        ViewBag.Title = "Update";
-    }
-    
-    <h2>Update</h2>
-    
-    <script src="@Url.Content("~/Scripts/jquery.validate.min.js")" type="text/javascript"></script>
-    <script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")" type="text/javascript"></script>
-    
+
     @using (Html.BeginForm()) {
     @Html.ValidationSummary(true)
     <fieldset>
@@ -167,17 +180,17 @@ update.cshtml:
                 @Html.EditorFor(model => model.Name)
                 @Html.ValidationMessageFor(model => model.Name)
             </div>
-    
+
             @Html.HiddenFor(model => model.Id)
-    
+
             <p>
                 <input type="submit" value="Save" />
             </p>
         </fieldset>
-    
+
         @Html.AntiForgeryToken()
     }
-    
+
     <div>
         @Html.ActionLink("Back to List", "Index")
     </div>
