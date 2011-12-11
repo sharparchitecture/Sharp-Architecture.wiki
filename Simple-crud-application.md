@@ -10,11 +10,9 @@ Next, select the folder you wish to deploy Sharp Architecture. In our case, let'
 
 Before we start we'll need to wire up NHibernate to your database. If you have not already done so, create a database. Let's assume you have SQLExpress running on your local machine and you've created a database called IceCreamDb.
 
-Sharp uses convention over configuration, so as long as we name our tables a certain way, FluentNhibernate will wire them up for us. If you need to tweak these settings to match your naming conventions, do so in the Infrastructure project under NHibernateMaps.
+Run the test `IceCreamYouScreamCorp.Tests.SharpArchTemplate.Data.NHibernateMaps.CanGenerateDatabaseSchema` which will generate a script for creating the database in the Database folder under the folder you templified.
 
-- Create a table named Products
-- Create a column titled "Id" as int
-- Create a column titled "Name" as nvarchar(100)
+Alternatively, run the `IceCreamYouScreamCorp.Tests.SharpArchTemplate.Data.NHibernateMaps.CanCreateDatabase` test which will create the tables for you. This test is set to run explictly to avoid overwriting existing tables.
 
 ## Create your first entity
 
@@ -194,10 +192,6 @@ update.cshtml:
     <div>
         @Html.ActionLink("Back to List", "Index")
     </div>
-
-## Done!
-
-We've achieved the basics of a CRUD operation, without touching on TDD or some other best practices, but this should get you going very quickly on using Sharp Architecture in your project.
 
 ## Done!
 
