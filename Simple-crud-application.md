@@ -6,14 +6,6 @@ Download and install [Templify] (http://opensource.endjin.com/templify/). Make s
 
 Next, select the folder you wish to deploy Sharp Architecture. In our case, let's create a folder and name the project, IceCreamYouScreamCorp. After Templify has finished deploying the package, go ahead and launch the solution in Visual Studio.
 
-## Prep your database environment
-
-Before we start we'll need to wire up NHibernate to your database. If you have not already done so, create a database. Let's assume you have SQLExpress running on your local machine and you've created a database called IceCreamDb.
-
-Run the test `IceCreamYouScreamCorp.Tests.SharpArchTemplate.Data.NHibernateMaps.CanGenerateDatabaseSchema` which will generate a script for creating the database in the Database folder under the folder you templified.
-
-Alternatively, run the `IceCreamYouScreamCorp.Tests.SharpArchTemplate.Data.NHibernateMaps.CanCreateDatabase` test which will create the tables for you. This test is set to run explictly to avoid overwriting existing tables.
-
 ## Create your first entity
 
 Let's jump back over to our Visual Studio solution. Navigate to your Domain project and define a class called Product that inherits from Entity. All domain objects that are persisted in Sharp inherit from this base class. Entity does many things, but for the purposes of this example we only care about the fact that:
@@ -43,6 +35,14 @@ Before we go any further, navigate to your Mvc project and find NHibernate.confi
 
     <property name="connection.connection_string">Server=localhost\SQLEXPRESS;Initial Catalog=IceCreamDb;Integrated Security=SSPI;</property>
 
+## Prep your database environment
+
+Before we start we'll need to wire up NHibernate to your database. If you have not already done so, create a database. Let's assume you have SQLExpress running on your local machine and you've created a database called IceCreamDb.
+
+Run the test `IceCreamYouScreamCorp.Tests.SharpArchTemplate.Data.NHibernateMaps.CanGenerateDatabaseSchema` which will generate a script for creating the database in the Database folder under the folder you templified.
+
+Alternatively, run the `IceCreamYouScreamCorp.Tests.SharpArchTemplate.Data.NHibernateMaps.CanCreateDatabase` test which will create the tables for you. This test is set to run explictly to avoid overwriting existing tables.
+
 ## Create a Controller
 
 Create a controller in your controllers folder named ProductsController.
@@ -64,7 +64,8 @@ Now we're all setup let's we'll need to do the following things:
 
 - Return a list of all products
 - Return a single product
-- Update a single product
+- Create/Update a single product
+- Delete a product
 
 Returning all products on the `Index` ActionResult:
 
@@ -121,8 +122,9 @@ Delete a product, making sure we are posting as we are changing data.
 ## Add the views
 Now all we have to do is create our views for each action. Once this is complete, you can run the application to see it in action.
 
-index.cshtml:
-    
+Index.cshtml:
+
+    @using IceCreamYouScreamCorp.Web.Mvc   
     @model IEnumerable<IceCreamYouScreamCorp.Domain.Product>
 
     @{
@@ -162,7 +164,7 @@ index.cshtml:
     }
     </table>
 
-update.cshtml:
+CreateOrUpdate.cshtml:
     
     @model IceCreamYouScreamCorp.Domain.Product
 
@@ -194,5 +196,7 @@ update.cshtml:
     </div>
 
 ## Done!
+
+Start the web project go to /Products to marvel at your creation.
 
 We've achieved the basics of a CRUD operation, without touching on TDD or some other best practices, but this should get you going very quickly on using Sharp Architecture in your project.
