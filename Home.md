@@ -37,6 +37,7 @@ Sharp Architecture makes it simple to do CRUD applications right out of the box.
 * [Sharp Architecture Contrib](https://github.com/sharparchitecture/Sharp-Architecture-Contrib)
 * [Sharp Architecture Cookbook](https://github.com/sharparchitecture/Sharp-Architecture-Cookbook)
 * [[NHibernate Configuration Cache]]
+* [Using MVCScaffolding with Sharp Architecture](http://blog.sharparchitecture.net/post/Integrating-MVCScaffolding-and-SharpArchitecture.aspx)
 
 ## Thanks
 
