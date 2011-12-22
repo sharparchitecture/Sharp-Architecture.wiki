@@ -47,6 +47,7 @@ Likewise, within YourProject.Tests/YourProject.Infrastructure/NHibernateMaps/Map
                   mappingAssemblies,
                   "../../../../app/Northwind.Web.Mvc/NHibernate.config");
           }
+
 Compile and hope for the best. ;)
 
 
@@ -55,6 +56,7 @@ Note that Fluent NHibernate Auto Mapper can live in happy coexistence with Fluen
 Q: How do I run my S#arp Architecture project in a medium trust environment? 
 
 A: If you must run in a Medium Trust environment, the following modifications must be made to the NHibernate configuration:
+
   <hibernate-configuration xmlns="urn:nhibernate-configuration-2.2">
       <bytecode-provider type="null"/>
       <session-factory>
@@ -74,6 +76,7 @@ In addition to modifying IIS for a 64 bit environment, also note that that you s
 Q: Because the Entity’s Id property has a protected setter, the Id property isn’t being included during XML serialization? What can we do to include it? 
 
 A: Having the Id setter being protected is a fundamental principle of S#arp Architecture. But there are times when the Id is needed to be included during XML serialization. The following base class can be added to YourProject.Core to facilitate the Id being included with XML serialized objects:
+
     public class EntityWithSerializableId : Entity
     {
         public virtual int ItemId {
@@ -101,6 +104,7 @@ Within YourProject.Web.Mvc/Global.asax.cs, immediately under the NHibernateSessi
 
 
 Create an Entity class which you intend to be tied to the new database; e.g.,
+
     public class Village : Entity
     {
         public virtual string Name { get; set; }
@@ -108,6 +112,7 @@ Create an Entity class which you intend to be tied to the new database; e.g.,
 
 
 Within YourProject.Core/DataInterfaces, add a new repository interface for the Entity class and simply inherit from the base repository interface. Since you'll need to decorate the concrete repository implementation with the factory session key, you need to have the explicit interface to then have the associated concrete implementation; e.g.,
+
     using SharpArch.Core.PersistenceSupport;
 
     namespace Northwind.Domain.DataInterfaces
@@ -117,6 +122,7 @@ Within YourProject.Core/DataInterfaces, add a new repository interface for the E
 
 
 Within YourProject.Data, add a new repository implementation for the repository interface just defined; e.g.,
+
     using Northwind.Core.DataInterfaces;
     using SharpArch.Data.NHibernate;
     using Northwind.Core;
@@ -129,6 +135,7 @@ Within YourProject.Data, add a new repository implementation for the repository 
     }
 
 Within YourProject.Web.Mvc.Controllers, add a new controller which will use the repository (or which will accept an application service which then uses the repository); e.g.,
+
     using System.Web.Mvc;
     using SharpArch.Web.NHibernate;
     using Northwind.Core.DataInterfaces;
