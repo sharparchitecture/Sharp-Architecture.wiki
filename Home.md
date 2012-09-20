@@ -54,7 +54,7 @@ Visit [Palace casino](http://whatiscasinos.co.uk/),for a very enjoyable, gamblin
 
 [Free online blackjack](http://play-black-jack.co.uk/) is offered in almost all the casinos online, you can play the game free and enhance your skills before playing for real money in a casino.
 
-If you are unfamiliar with the rules of casino blackjack or simply need some clarification on the finer points, then play [http://black-jackonline.co.uk/ blackjack free online] and get familiar with the various odds and rules.
+If you are unfamiliar with the rules of casino blackjack or simply need some clarification on the finer points, then play [blackjack free online](http://black-jackonline.co.uk/) and get familiar with the various odds and rules.
 
 Play [free casino slot](http://acasinoroyale.com) and get the confidence to join the progressive jackpots and professional tournament plays to win great from the game.
 
@@ -68,7 +68,7 @@ A [poker tournament](http://www.bunnypokers.com/) is a tournament where players 
 
 [River rock casino](http://casinooonlineguide.com/) in northern California features slot machines, table games, casino games, and a variety of dining options with live entertainment, shows and events. It is a certified 4 star casino in the Alexander valley.
 
-Visit the [choctaw casino]{http://findbestcasinoguide.com/) that is a premiere Oklahoma casino, and is an ultimate destination for Poker, Blackjack and slots, you can also have the best of entertainment at the live shows and events and have the best accommodations and hospitality.
+Visit the [choctaw casino](http://findbestcasinoguide.com/) that is a premiere Oklahoma casino, and is an ultimate destination for Poker, Blackjack and slots, you can also have the best of entertainment at the live shows and events and have the best accommodations and hospitality.
 
 [Casino in michigan](http://findoninecasino.com/) feature slot machines and table games, the Blue Chip Casino & Hotel is the best in Michigan spread over 42500 square feet it is the largest casino in Michigan City.
 
