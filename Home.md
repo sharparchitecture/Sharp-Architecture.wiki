@@ -85,10 +85,10 @@ Join the [play free bingo](http://asunbingo.co.uk) online and have free bingo fu
 Some of the best bingo games and offers can be claimed at the popular [bingo sites uk](http://newladbrokesbingo.co.uk/)like the foxy bingo, the wink bingo and the 123 bingo and many more.
 
 
-[Online roulette]([http://bestroulettetable.co.uk/) plays are the best, compared to the land plays they are convenient, and are easily available with best of offers, bonuses, promotions and free opportunities.
+[Online roulette](http://bestroulettetable.co.uk/) plays are the best, compared to the land plays they are convenient, and are easily available with best of offers, bonuses, promotions and free opportunities.
 
 
-The [best roulette strategy](http://free-roulette-online.co.uk/) is to practice the game, learn the odds, the rules and try the different variations, get used to the tae before you wager, with knowledge and practice you can definitely be a great roulette gambler and [http://free-roulette-online.co.uk/play free roulette online].
+The [best roulette strategy](http://free-roulette-online.co.uk/) is to practice the game, learn the odds, the rules and try the different variations, get used to the tae before you wager, with knowledge and practice you can definitely be a great roulette gambler and [play free roulette online](http://free-roulette-online.co.uk/).
 
 An online casino offer a wide variety of bonuses and offers, review sites will reveal the addresses of the sites that offer the [best casino bonuses](http://playbestcasinogames.co.uk/).
 
