@@ -45,6 +45,9 @@ If any of the assemblies that have been updated are strongly signed, you would n
 
 * [[HiLoGenerator]]
 * [[Frequently Asked Questions]]
+
+SuperCasino is the leading online casino, you can play from home and gamble at your favourite [http://supercasino-games.co.uk/](super casino) game and enjoy Live Roulette, Live Blackjack, Table Poker, Video Poker, Craps, Slots and Keno. You will have a great experience while gambling as the games are exciting and thrilling. Join the upper casino and watch Roulette everyday Live on Channel 5 and Sky or just download our Roulette app to enjoy the most incredible Live Roulette gaming experience on the go.
+
 * [[Using SharpArchitecture with NHibernate.Search (Lucene.Net)]]
 * [Sharp Architecture Contrib](https://github.com/sharparchitecture/Sharp-Architecture-Contrib)
 * [Sharp Architecture Cookbook](https://github.com/sharparchitecture/Sharp-Architecture-Cookbook)
