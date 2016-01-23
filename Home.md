@@ -1,2 +1,2 @@
-Documentation moved to [docs.sharparchitecture.net](http://docs.sharparchitecture.net/)
+Documentation moved to [sharp-architecture.readthedocs.org](https://sharp-architecture.readthedocs.org/)
 ---------------------------------------------------------------------------------------
